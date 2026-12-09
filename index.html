@@ -1010,6 +1010,21 @@ footer{background:var(--g);border-top:1px solid var(--bd);padding:52px 40px 36px
   </div>
 </div>
 
+
+<!-- Netlify Forms 센터별 등록용 (화면에 보이지 않음). 알림은 Netlify에서 폼별로 해당 센터 원장에게 설정 -->
+<div hidden aria-hidden="true">
+<form name="apply-bangbae" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="center"/><input name="parent_name"/><input name="phone"/><input name="child_name"/><input name="grade"/><input name="email"/><textarea name="message"></textarea><input name="bot-field"/></form>
+<form name="apply-bundang" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="center"/><input name="parent_name"/><input name="phone"/><input name="child_name"/><input name="grade"/><input name="email"/><textarea name="message"></textarea><input name="bot-field"/></form>
+<form name="apply-songdo" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="center"/><input name="parent_name"/><input name="phone"/><input name="child_name"/><input name="grade"/><input name="email"/><textarea name="message"></textarea><input name="bot-field"/></form>
+<form name="apply-suji" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="center"/><input name="parent_name"/><input name="phone"/><input name="child_name"/><input name="grade"/><input name="email"/><textarea name="message"></textarea><input name="bot-field"/></form>
+<form name="apply-chuncheon" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="center"/><input name="parent_name"/><input name="phone"/><input name="child_name"/><input name="grade"/><input name="email"/><textarea name="message"></textarea><input name="bot-field"/></form>
+<form name="inquiry-bangbae" data-netlify="true" hidden><input name="name"/><input name="phone"/><input name="child"/><input name="grade"/><input name="center"/><textarea name="message"></textarea></form>
+<form name="inquiry-bundang" data-netlify="true" hidden><input name="name"/><input name="phone"/><input name="child"/><input name="grade"/><input name="center"/><textarea name="message"></textarea></form>
+<form name="inquiry-songdo" data-netlify="true" hidden><input name="name"/><input name="phone"/><input name="child"/><input name="grade"/><input name="center"/><textarea name="message"></textarea></form>
+<form name="inquiry-suji" data-netlify="true" hidden><input name="name"/><input name="phone"/><input name="child"/><input name="grade"/><input name="center"/><textarea name="message"></textarea></form>
+<form name="inquiry-chuncheon" data-netlify="true" hidden><input name="name"/><input name="phone"/><input name="child"/><input name="grade"/><input name="center"/><textarea name="message"></textarea></form>
+</div>
+
 <!-- SCROLL TOP -->
 <button id="stbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">↑</button>
 
@@ -1531,6 +1546,12 @@ function toggleNotice(e, idx) {
 
 // ── 모달 ──
 const centerEmails = {'ROBO STEAM 방배센터':'','ROBO STEAM 분당센터':'','ROBO STEAM 송도센터':'simon9476@naver.com','ROBO STEAM 수지센터':'','ROBO STEAM 춘천센터':''};
+// 센터별 Netlify 폼 이름 (알림을 해당 센터 원장에게만 보내기 위해 센터마다 폼을 나눔)
+const CENTER_SLUG = {'방배':'bangbae','분당':'bundang','송도':'songdo','수지':'suji','춘천':'chuncheon'};
+function centerSlug(label) {
+  for (const k in CENTER_SLUG) { if (label && label.indexOf(k) !== -1) return CENTER_SLUG[k]; }
+  return '';
+}
 let currentStep = 1;
 let selectedCenter = '';
 
@@ -1566,9 +1587,21 @@ async function submitForm(e) {
   const form = document.getElementById('applyForm');
   const data = new FormData(form);
   data.set('center', selectedCenter);
+  const slug = centerSlug(selectedCenter);
+  data.set('form-name', slug ? 'apply-' + slug : 'apply');
   const btn = form.querySelector('[type=submit]');
   btn.textContent = '전송 중...'; btn.disabled = true;
-  try { await fetch('/', { method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(data).toString() }); } catch(err) {}
+  let ok = false;
+  try {
+    const res = await fetch('/', { method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(data).toString() });
+    ok = res.ok;
+  } catch(err) {}
+  if (!ok) {
+    btn.textContent = '신청 완료 →'; btn.disabled = false;
+    alert('전송 중 오류가 발생했습니다. 잠시 후 다시 시도하시거나 센터로 전화 주세요.');
+    return;
+  }
+  btn.textContent = '신청 완료 →'; btn.disabled = false;
   document.getElementById('doneCenter').textContent = selectedCenter;
   goStep(4); form.reset(); selectedCenter = '';
 }
@@ -1683,12 +1716,15 @@ function handleIq(e) {
   const btn = e.target.querySelector('.iqsub');
   const form = e.target;
   const data = new FormData(form);
+  const slug = centerSlug(data.get('center') || '');
+  data.set('form-name', slug ? 'inquiry-' + slug : 'inquiry');
   btn.textContent = '전송 중...'; btn.disabled = true;
   fetch('/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams(data).toString()
-  }).then(() => {
+  }).then((res) => {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     btn.textContent = '✓ 접수됐습니다'; btn.style.background = '#34c759';
     setTimeout(() => { btn.textContent = '문의 보내기 →'; btn.style.background = ''; btn.disabled = false; form.reset(); }, 3000);
   }).catch(() => {
