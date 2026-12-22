@@ -6,15 +6,13 @@ date: 2026.06.04
 center: 방배센터
 image: /images/uploads/kakaotalk_20260604_175939172.jpg
 ---
-* 2026 RoboCup South Korea Open
-  - 레스큐베이직 우수상 
-  - Cospace rescue U12 2위
-  - Autonomous Driving FS 연구일지  우수상  
-  - Autonomous Driving FS Super team 1위
-  - Autonomous Diving U12 1위 2위
-  - Autonomous Diving U12 수퍼팀 1위 
-  - 레스큐 메이즈 베이직 우수상 3팀
-
-* 2026 RoboRAVE Korea Open
-  - SUMO Spike Junior 1위 4위 
-  - SUMO Spike Senior 3위
+* RoboCup South Korea Open
+  - ★ Autonomous Driving U12 : 1위, 2위
+  - Autonomous Driving U12 : 슈퍼팀 1위
+  - Autonomous Driving First Step : 슈퍼팀 1위, 연구일지 우수상
+  - CoSpace Rescue U12 : 2위
+  - Rescue Basic : 우수상
+  - Rescue Maze Basic : 우수상 (3팀)
+* RoboRAVE Korea
+  - SUMO Spike Junior : 1위, 4위
+  - SUMO Spike Senior : 3위
