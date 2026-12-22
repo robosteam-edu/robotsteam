@@ -91,23 +91,39 @@ nav{
 .hs-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:clamp(22px,5vh,46px)}
 .hs-col h3{font-size:16px;font-weight:700;margin:0;padding-bottom:10px;border-bottom:3px solid var(--y);color:#fff}
 .hs-col ul{list-style:none;margin:0;padding:0}
-.hs-col li{display:grid;grid-template-columns:88px 1fr auto;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.17)}
+.hs-col li{display:grid;grid-template-columns:88px 1fr;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.17)}
 .hs-col li b{font-size:23px;font-weight:900;color:var(--y);letter-spacing:-.02em}
 .hs-col li span{font-size:18px;font-weight:700}
-.hs-col li i{font-style:normal;font-size:15px;color:rgba(255,255,255,.75)}
 .hs-btn{display:inline-block;margin-top:clamp(18px,4vh,34px);background:var(--y);color:#111;font-size:16px;font-weight:900;border-radius:8px;padding:12px 24px}
-.hs-dates{gap:16px}
-.hs-date{background:var(--y);color:#111;border-radius:14px;padding:clamp(16px,3.4vh,30px) 28px;position:relative}
-.hs-date strong{font-family:"Montserrat",sans-serif;font-size:clamp(46px,9.5vh,76px);font-weight:900;line-height:1;letter-spacing:-.05em;display:block}
-.hs-date small{display:block;font-size:15px;font-weight:700;margin-top:6px}
-.hs-date h3{font-size:23px;font-weight:900;margin:clamp(12px,3vh,26px) 0 0;letter-spacing:-.02em}
-.hs-date p{font-size:16px;margin:4px 0 0}
-.hs-dday{position:absolute;top:20px;right:20px;background:#111;color:#fff;border-radius:7px;font-size:15px;font-weight:700;padding:5px 11px}
-.hs-dday:empty{display:none}
+.hs-up{max-width:1180px;display:grid;grid-template-columns:auto auto;justify-content:center;gap:clamp(36px,6vw,100px);align-items:center;padding-top:20px}
+.hs-up .hs-tit{font-size:clamp(42px,5vw,72px);white-space:nowrap}
+.hp-row{display:flex;gap:20px}
+.hp{position:relative;background:none;border:0;padding:0;color:#fff;text-align:left;cursor:pointer;font-family:inherit;--ph:clamp(230px,calc(min(100vh,908px) - 338px),480px);width:calc(var(--ph) * .707)}
+.slide .hp img{width:100%;height:var(--ph);object-fit:cover;border-radius:8px;transition:transform .25s}
+.hp:hover img{transform:translateY(-5px)}
+.hp-t{display:block;margin-top:12px;line-height:1.4}
+.hp-t strong{font-family:"Montserrat",sans-serif;font-size:27px;font-weight:900;letter-spacing:-.04em;color:var(--y)}
+.hp-t small{font-size:14px;font-weight:700;margin-left:7px}
+.hp-t b{display:block;font-size:17px;font-weight:900}
+.hp-t span{display:block;font-size:14px;color:rgba(255,255,255,.78)}
+.pdlg{border:0;padding:0;background:none;margin:auto;max-width:calc(100% - 32px);max-height:94vh}
+.pdlg::backdrop{background:rgba(0,0,0,.82)}
+.pdlg img{display:block;max-width:100%;max-height:92vh;border-radius:8px}
+.pdlg button{position:absolute;top:12px;right:12px;border:0;border-radius:8px;background:#111;color:#fff;font-size:15px;font-weight:700;padding:9px 15px;cursor:pointer}
+.hp-t .hs-dday{display:inline-block;background:var(--o);color:#111;border-radius:6px;font-size:14px;font-weight:900;padding:2px 9px;margin-right:8px;vertical-align:4px}
+.hp-t .hs-dday:empty{display:none}
+@media(min-width:601px) and (max-width:1000px){
+  .hs-up{display:block}.hs-br{display:none}.hp-row{margin-top:28px;justify-content:flex-start}
+  .hp{--ph:min(calc(min(100vh,908px) - 470px),calc((100vw - 190px) / 2 * 1.414))}
+}
+@media(min-width:601px) and (max-height:560px){
+  .hs-up{display:grid}.hs-br{display:inline}.hp-row{margin-top:0}.hp{--ph:200px}
+  .hs-tit,.hs-up .hs-tit{font-size:36px}.hs-cols{margin-top:14px}.hs-col li{padding:6px 0}.hs-btn{margin-top:14px;padding:8px 18px}
+}
 @media (prefers-reduced-motion:no-preference){
-  .hs.act .hs-tit,.hs.act li,.hs.act .hs-date,.hs.act .hs-btn{animation:hsIn .6s cubic-bezier(.2,.8,.2,1) both}
-  .hs.act li:nth-child(1),.hs.act .hs-date:nth-child(1){animation-delay:.25s}
-  .hs.act li:nth-child(2),.hs.act .hs-date:nth-child(2){animation-delay:.4s}
+  .hs.act .hs-tit,.hs.act li,.hs.act .hp,.hs.act .hs-btn{animation:hsIn .6s cubic-bezier(.2,.8,.2,1) both}
+  .hs.act li:nth-child(1),.hs.act .hp:nth-child(1){animation-delay:.25s}
+  .hs.act li:nth-child(2),.hs.act .hp:nth-child(2){animation-delay:.4s}
   .hs.act li:nth-child(3){animation-delay:.55s}
   .hs.act .hs-btn{animation-delay:.7s}
 }
@@ -579,16 +595,18 @@ footer{background:var(--g);border-top:1px solid var(--bd);padding:52px 40px 36px
   .hs-tit{font-size:clamp(30px,min(10vw,6.2svh),44px);white-space:nowrap}
   .hs-cols{grid-template-columns:1fr;gap:clamp(8px,2.2svh,22px);margin-top:clamp(10px,2.6svh,26px)}
   .hs-col h3{font-size:14px;padding-bottom:6px;border-bottom-width:2px}
-  .hs-col li{grid-template-columns:66px 1fr auto;padding:clamp(4px,1.05svh,10px) 0}
-  .hs-col li b{font-size:18px}.hs-col li span{font-size:15px}.hs-col li i{font-size:13px}
+  .hs-col li{grid-template-columns:66px 1fr;padding:clamp(4px,1.05svh,10px) 0}
+  .hs-col li b{font-size:18px}.hs-col li span{font-size:15px}
   .hs-btn{font-size:14px;padding:9px 18px;margin-top:clamp(10px,2.2svh,22px)}
-  .hs-dates{gap:10px}
-  .hs-date{padding:clamp(10px,2svh,20px) 18px}
-  .hs-date strong{font-size:clamp(34px,6.2svh,52px)}
-  .hs-date small{font-size:13px;margin-top:3px}
-  .hs-date h3{font-size:18px;margin-top:clamp(5px,1.4svh,14px)}
-  .hs-date p{font-size:14px;margin-top:1px}
-  .hs-dday{top:14px;right:14px;font-size:13px}
+  .hs-up{display:block;padding-top:0}
+  .hs-up .hs-tit{font-size:clamp(28px,min(9.4vw,5.6svh),42px)}
+  .hp-row{gap:14px;margin-top:clamp(14px,2.6svh,24px);justify-content:center}
+  .hp{--ph:min(calc((100vw - 58px) / 2 * 1.414),calc(100svh - 456px));flex:none}
+  .hp-t{margin-top:8px;line-height:1.35}
+  .hp-t strong{font-size:21px}.hp-t small{font-size:12px;margin-left:5px}.hp-t b{font-size:14px}.hp-t span{font-size:12.5px}
+  .hs-br{display:none}
+  .hp-t .hs-dday{display:table;font-size:12px;line-height:1.4;padding:1px 7px;margin:0 0 1px}
+  .hp-t,.hp-t span{white-space:nowrap}.hp-t b{letter-spacing:-.03em}
   .hero:has(.hs.act) .hero-arrow{display:none}
   .kpi{grid-template-columns:repeat(2,1fr)}
   .kpi-n{font-size:22px}
@@ -687,26 +705,31 @@ footer{background:var(--g);border-top:1px solid var(--bd);padding:52px 40px 36px
         <div class="hs-col">
           <h3>Robotex International</h3>
           <ul>
-            <li><b>우승</b><span>풋볼 U14</span><i>춘천센터</i></li>
-            <li><b>준우승</b><span>풋볼 U14</span><i>송도센터</i></li>
-            <li><b>3위</b><span>풋볼 U19</span><i>송도센터</i></li>
+            <li><b>우승</b><span>풋볼 U14</span></li>
+            <li><b>준우승</b><span>풋볼 U14</span></li>
+            <li><b>3위</b><span>풋볼 U19</span></li>
           </ul>
         </div>
         <div class="hs-col">
           <h3>MRC China</h3>
           <ul>
-            <li><b>준우승</b><span>풋볼 U19</span><i>춘천센터</i></li>
+            <li><b>준우승</b><span>풋볼 U19</span></li>
           </ul>
         </div>
       </div>
       <a class="hs-btn" href="#awards">수상실적 모두 보기</a>
     </div></div>
-<div class="slide hs" data-until="2027-01-31"><div class="hs-in">
-      <p class="hs-eye">2027년 1월</p>
-      <h2 class="hs-tit">다가오는 <em>로봇대회</em></h2>
-      <div class="hs-cols hs-dates">
-        <div class="hs-date"><strong>1.28</strong><small>목요일</small><h3>FIRST LEGO League</h3><p>BIOGLOW 시즌 한국 본선</p><span class="hs-dday" data-from="2027-01-28" data-to="2027-01-28"></span></div>
-        <div class="hs-date"><strong>1.30–31</strong><small>토·일요일</small><h3>RoboCup Korea Open</h3><p>평창 알펜시아</p><span class="hs-dday" data-from="2027-01-30" data-to="2027-01-31"></span></div>
+<div class="slide hs" data-until="2027-01-31"><div class="hs-in hs-up">
+      <div class="hs-uph"><p class="hs-eye">2027년 1월</p><h2 class="hs-tit">다가오는 <br class="hs-br"/><em>로봇대회</em></h2></div>
+      <div class="hp-row">
+        <button type="button" class="hp" onclick="openPoster('/images/uploads/2027-fll-bioglow-poster.webp','FIRST LEGO League BIOGLOW 한국 본선 안내 포스터')" aria-label="FIRST LEGO League BIOGLOW 한국 본선 안내 포스터 크게 보기">
+          <img src="/images/uploads/2027-fll-bioglow-poster.webp" width="842" height="1191" alt="FIRST LEGO League BIOGLOW 한국 본선 안내 포스터"/>
+          <span class="hp-t"><span class="hs-dday" data-from="2027-01-28" data-to="2027-01-28"></span><strong>1.28</strong><small>목</small><b>FIRST LEGO League</b><span>BIOGLOW 한국 본선</span></span>
+        </button>
+        <button type="button" class="hp" onclick="openPoster('/images/uploads/2027-robocup-korea-open-poster.webp','제15회 한국로보컵오픈 포스터')" aria-label="제15회 한국로보컵오픈 포스터 크게 보기">
+          <img src="/images/uploads/2027-robocup-korea-open-poster.webp" width="842" height="1191" alt="제15회 한국로보컵오픈 포스터"/>
+          <span class="hp-t"><span class="hs-dday" data-from="2027-01-29" data-to="2027-01-31"></span><strong>1.29–31</strong><small>금–일</small><b>한국로보컵오픈</b><span>평창 알펜시아</span></span>
+        </button>
       </div>
     </div></div>
 <div class="slide slide-matrix-bucheon"><picture>
@@ -1096,6 +1119,7 @@ function openPrivacy(e) {
 }
 if (location.hash === '#privacy') openPrivacy();
 </script>
+<dialog class="pdlg" id="posterDlg" onclick="this.close()"><img id="posterImg" alt=""/><button type="button">닫기</button></dialog>
 <button id="stbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">↑</button>
 
 <script>
@@ -1140,6 +1164,13 @@ function resetTimer() {
 }
 renderSlide();
 autoTimer = setInterval(function(){ moveSlide(1); }, 6000);
+
+// ── 포스터 크게 보기 ──
+function openPoster(src, alt) {
+  var i = document.getElementById('posterImg');
+  i.src = src; i.alt = alt;
+  document.getElementById('posterDlg').showModal();
+}
 
 // ── 모바일 메뉴 ──
 function toggleNav() {
