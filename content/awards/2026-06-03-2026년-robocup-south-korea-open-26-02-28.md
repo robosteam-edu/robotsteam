@@ -16,3 +16,5 @@ image: /images/uploads/kakaotalk_20260604_175939172.jpg
 * RoboRAVE Korea
   - SUMO Spike Junior : 1위, 4위
   - SUMO Spike Senior : 3위
+* 부천AI로봇경진대회
+  - 부천교육지원청장상
