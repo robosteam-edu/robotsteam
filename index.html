@@ -328,9 +328,8 @@ h2.tit em{font-style:normal;color:var(--o)}
 .awr{display:grid;grid-template-columns:52px 1fr;gap:12px;padding-top:12px;margin-top:12px;border-top:1px solid rgba(255,255,255,.13)}
 .awr>strong{font-size:14px;color:#fff;font-weight:700;line-height:1.65}
 .awr ul,.awn ul{list-style:none;margin:0;padding:0}
-.awc li{font-size:14px;line-height:1.65;color:rgba(255,255,255,.72);word-break:keep-all}
-.awc li b{color:#fff;font-weight:700}
-.awc li b.w{color:var(--y)}
+.awc li{font-size:14px;line-height:1.65;color:#f2f2f2;font-weight:400;word-break:keep-all}
+.awc li span{margin-left:8px}
 .awn{padding-top:12px;margin-top:12px;border-top:1px solid rgba(255,255,255,.13)}
 .awn>strong{font-size:14px;color:#fff;display:block;margin-bottom:2px}
 @media(max-width:900px){.awtop{grid-template-columns:1fr 1fr}}
@@ -1279,7 +1278,7 @@ const AWARDS_STATIC = [
   "date": "2026-06-04",
   "center": "분당센터",
   "image": "/images/uploads/kakaotalk_20260604_175949849.jpg",
-  "body": "* MRC Greece\n  - ★ 로봇축구 주니어 : 1위, 2위, 3위\n  - Rally : 1위, 3위\n* RoboCup South Korea Open\n  - Rescue Simulation : 2위, AI로봇산업협회장상 (월드챔피언십 진출)\n* RoboRAVE Korea\n  - 로봇씨름 Open : 챔피언상 (한국AI로봇산업협회장상)\n* 월드로봇리그\n  - LEGO Soccer : 챔피언상\n* FLL 2025-2026 시즌\n  - Challenge 부문 : Rising Star Award\n* USSEO (미국 과학·공학 올림피아드)\n  - 결선 진출\n* US Coding Olympiad\n  - 금상 2명, 은상 1명, 동상 1명"
+  "body": "* MRC Greece\n  - ★ 로봇축구 주니어 : 1위, 2위, 3위\n  - Rally : 1위, 3위\n* RoboCup South Korea Open\n  - CoSpace Rescue U19 : 2위, AI로봇산업협회장상 (월드챔피언십 진출)\n* RoboRAVE Korea\n  - 로봇씨름 Open : 챔피언상 (한국AI로봇산업협회장상)\n* 월드로봇리그\n  - LEGO Soccer : 챔피언상\n* FLL 2025-2026 시즌\n  - Challenge 부문 : Rising Star Award\n* USSEO (미국 과학·공학 올림피아드)\n  - 결선 진출\n* US Coding Olympiad\n  - 금상 2명, 은상 1명, 동상 1명"
  },
  {
   "title": "2026년 로보스팀 송도센터 수상실적",
@@ -1303,7 +1302,7 @@ const AWARDS_STATIC = [
   "date": "2026-07-24",
   "center": "용인수지센터",
   "image": "/images/uploads/수지사진_2026.jpg",
-  "body": "* RoboCup Singapore Open\n  - ★ Rescue Line U12 : 1위\n  - Rescue Line U12 : Distinction Award\n  - Rescue Line U12 Entry : 1위\n* RoboCup World Championship (인천)\n  - Rescue Line U19 : 전국 1위 한국대표 자격 참가\n* Robotex Asia\n  - Folkrace : 2위, 3위\n* RoboCup South Korea Open\n  - Rescue Line U19 : 1위, 2위\n  - Rescue Line U12 : 2위, 3위\n  - CoSpace Rescue U19 : 1위, 2위, 슈퍼팀 1위\n  - Rescue Basic U12 : 3위, 슈퍼팀 1위, 2위, 3위, 우수상 (13팀)\n  - Rescue Maze Basic U12 : 3위, 우수상 (8팀)\n* Robotex & MRC Korea\n  - 5개 종목 60명 참가"
+  "body": "* RoboCup Singapore Open\n  - ★ Rescue Line U12 : 1위\n  - Rescue Line U12 : Distinction Award\n  - Rescue Line U12 Entry : 1위\n* RoboCup World Championship\n  - Rescue Line U19 : 전국 1위 한국대표 자격 참가\n* Robotex Asia\n  - Folkrace : 2위, 3위\n* RoboCup South Korea Open\n  - Rescue Line U19 : 1위, 2위\n  - Rescue Line U12 : 2위, 3위\n  - CoSpace Rescue U19 : 1위, 2위, 슈퍼팀 1위\n  - Rescue Basic U12 : 3위, 슈퍼팀 1위, 2위, 3위, 우수상 (13팀)\n  - Rescue Maze Basic U12 : 3위, 우수상 (8팀)\n* Robotex & MRC Korea\n  - 5개 종목 60명 참가"
  },
  {
   "title": "2025년 로보스팀 방배센터 수상실적",
@@ -1412,11 +1411,7 @@ function parseAwardBody(body) {
   return out;
 }
 function awRow(r) {
-  const res = r.result.split(', ').map(x => {
-    const win = /^(슈퍼팀 )?1위|^우승|^챔피언|^최우수/.test(x);
-    return `<b${win ? ' class="w"' : ''}>${awEsc(x)}</b>`;
-  }).join(', ');
-  return `<li>${r.event ? awEsc(r.event) + ' ' : ''}${res}</li>`;
+  return `<li>${r.event ? awEsc(r.event) + '<span>' + awEsc(r.result) + '</span>' : awEsc(r.result)}</li>`;
 }
 function toggleAwards() {
   awOpen = !awOpen; renderAwards(awItems);
